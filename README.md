@@ -2,7 +2,7 @@
 
 A digital audio mixer built as a university final year project, using a Terasic DE0-SoC-Nano FPGA development board. The project produced a working prototype and a more ambitious final board design that was never fabricated.
 
-![Prototype PCB](protoboard.png)
+![Prototype PCB](assets/protoboard.png)
 
 ---
 
@@ -18,9 +18,9 @@ The project was completed during COVID-19, which reduced the presentation requir
 
 Audio mixing is performed in the FPGA fabric of the Cyclone V SoC. The ARM Cortex-A9 HPS runs embedded Linux and handles higher-level tasks: accepting commands over SSH, controlling the FPGA state via memory-mapped I/O, and providing a network audio path for streaming audio from a PC into the mixer.
 
-![System Design](system-design.png)
+![System Design](assets/system-design.png)
 
-![System Connection Diagram](connection-layout.png)
+![System Connection Diagram](assets/connection-layout.png)
 
 ```
 Analog Input → ADC (PCM1808, I2S) → FPGA Fabric (Mixer, Gain) → DAC (PCM1748, I2S) → Analog Output
@@ -110,7 +110,7 @@ A network audio path was implemented to test multi-source mixing:
 
 A more ambitious board was designed in Altium but never fabricated — insufficient time remained after resolving the prototype issues. The power supply problem identified in the prototype was not solved, so the final board would have had the same audio quality issues if built.
 
-![Panel Layout](panel-layout.png)
+![Panel Layout](assets/panel-layout.png)
 
 | Aspect | Prototype | Final Board |
 |--------|-----------|-------------|
