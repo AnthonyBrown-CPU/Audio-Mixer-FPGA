@@ -1,0 +1,75 @@
+# # File gsaved with Nlview version 6.3.8  2013-12-19 bk=1.2992 VDI=34 GEI=35
+# 
+preplace inst FIFO_SYS.hps_0.nand0 -pg 1
+preplace inst FIFO_SYS -pg 1 -lvl 1 -y 40 -regy -20
+preplace inst FIFO_SYS.hps_0.timer -pg 1
+preplace inst FIFO_SYS.hps_0.wd_timer0 -pg 1
+preplace inst FIFO_SYS.hps_0.timer0 -pg 1
+preplace inst FIFO_SYS.hps_0.f2s_sdram_ref_clk -pg 1
+preplace inst FIFO_SYS.hps_0.clk_0 -pg 1
+preplace inst FIFO_SYS.hps_0.sdrctl -pg 1
+preplace inst FIFO_SYS.hps_0.gmac0 -pg 1
+preplace inst FIFO_SYS.hps_0.wd_timer1 -pg 1
+preplace inst FIFO_SYS.hps_0.timer1 -pg 1
+preplace inst FIFO_SYS.hps_0.sysmgr -pg 1
+preplace inst FIFO_SYS.hps_0.hps_io.border -pg 1
+preplace inst FIFO_SYS.hps_0.gmac1 -pg 1
+preplace inst FIFO_SYS.hps_0.timer2 -pg 1
+preplace inst FIFO_SYS.hps_0.timer3 -pg 1
+preplace inst FIFO_SYS.ARM_2_ESP32_FIFO -pg 1 -lvl 3 -y 90
+preplace inst FIFO_SYS.hps_0.axi_ocram -pg 1
+preplace inst FIFO_SYS.hps_0.spim0 -pg 1
+preplace inst FIFO_SYS.hps_0.f2s_periph_ref_clk -pg 1
+preplace inst FIFO_SYS.hps_0.qspi -pg 1
+preplace inst FIFO_SYS.hps_0.spim1 -pg 1
+preplace inst FIFO_SYS.hps_0.dma -pg 1
+preplace inst FIFO_SYS.hps_0.eosc1 -pg 1
+preplace inst FIFO_SYS.hps_0 -pg 1 -lvl 2 -y 50
+preplace inst FIFO_SYS.hps_0.sdmmc -pg 1
+preplace inst FIFO_SYS.hps_0.i2c0 -pg 1
+preplace inst FIFO_SYS.hps_0.gpio0 -pg 1
+preplace inst FIFO_SYS.hps_0.arm_gic_0 -pg 1
+preplace inst FIFO_SYS.hps_0.eosc2 -pg 1
+preplace inst FIFO_SYS.hps_0.scu -pg 1
+preplace inst FIFO_SYS.hps_0.axi_sdram -pg 1
+preplace inst FIFO_SYS.hps_0.usb0 -pg 1
+preplace inst FIFO_SYS.hps_0.i2c1 -pg 1
+preplace inst FIFO_SYS.hps_0.gpio1 -pg 1
+preplace inst FIFO_SYS.hps_0.uart0 -pg 1
+preplace inst FIFO_SYS.hps_0.rstmgr -pg 1
+preplace inst FIFO_SYS.hps_0.arm_a9_0 -pg 1
+preplace inst FIFO_SYS.hps_0.usb1 -pg 1
+preplace inst FIFO_SYS.hps_0.i2c2 -pg 1
+preplace inst FIFO_SYS.hps_0.gpio2 -pg 1
+preplace inst FIFO_SYS.hps_0.uart1 -pg 1
+preplace inst FIFO_SYS.hps_0.fpgamgr -pg 1
+preplace inst FIFO_SYS.hps_0.clkmgr -pg 1
+preplace inst FIFO_SYS.hps_0.arm_a9_1 -pg 1
+preplace inst FIFO_SYS.clock_bridge_0 -pg 1 -lvl 2 -y 300
+preplace inst FIFO_SYS.hps_0.l3regs -pg 1
+preplace inst FIFO_SYS.hps_0.dcan0 -pg 1
+preplace inst FIFO_SYS.hps_0.i2c3 -pg 1
+preplace inst FIFO_SYS.hps_0.bridges -pg 1
+preplace inst FIFO_SYS.hps_0.hps_io -pg 1
+preplace inst FIFO_SYS.hps_0.fpga_interfaces -pg 1
+preplace inst FIFO_SYS.ESP32_2_ARM_FIFO -pg 1 -lvl 3 -y 300
+preplace inst FIFO_SYS.hps_0.dcan1 -pg 1
+preplace inst FIFO_SYS.hps_0.L2 -pg 1
+preplace inst FIFO_SYS.clk_0 -pg 1 -lvl 1 -y 150
+preplace inst FIFO_SYS.UART_Clock -pg 1 -lvl 2 -y 480
+preplace netloc EXPORT<net_container>FIFO_SYS</net_container>(SLAVE)FIFO_SYS.esp32_2_arm_fifo_in,(SLAVE)ESP32_2_ARM_FIFO.in) 1 0 3 NJ 370 NJ 370 NJ
+preplace netloc FAN_OUT<net_container>FIFO_SYS</net_container>(SLAVE)UART_Clock.reset,(SLAVE)ESP32_2_ARM_FIFO.reset_out,(SLAVE)ESP32_2_ARM_FIFO.reset_in,(SLAVE)ARM_2_ESP32_FIFO.reset_in,(SLAVE)ARM_2_ESP32_FIFO.reset_out,(MASTER)clk_0.clk_reset) 1 1 2 370 270 900
+preplace netloc EXPORT<net_container>FIFO_SYS</net_container>(MASTER)UART_Clock.outclk0,(MASTER)FIFO_SYS.uart_clock_outclk) 1 2 2 NJ 490 NJ
+preplace netloc EXPORT<net_container>FIFO_SYS</net_container>(SLAVE)FIFO_SYS.arm_2_esp32_fifo_out,(SLAVE)ARM_2_ESP32_FIFO.out) 1 0 3 NJ 120 NJ 210 NJ
+preplace netloc EXPORT<net_container>FIFO_SYS</net_container>(SLAVE)FIFO_SYS.esp32_2_arm_fifo_in_csr,(SLAVE)ESP32_2_ARM_FIFO.in_csr) 1 0 3 NJ 290 NJ 290 NJ
+preplace netloc EXPORT<net_container>FIFO_SYS</net_container>(SLAVE)clk_0.clk_in,(SLAVE)FIFO_SYS.clk) 1 0 1 NJ
+preplace netloc EXPORT<net_container>FIFO_SYS</net_container>(SLAVE)FIFO_SYS.memory,(SLAVE)hps_0.memory) 1 0 2 NJ 100 NJ
+preplace netloc EXPORT<net_container>FIFO_SYS</net_container>(SLAVE)FIFO_SYS.hps_io,(SLAVE)hps_0.hps_io) 1 0 2 NJ 80 NJ
+preplace netloc EXPORT<net_container>FIFO_SYS</net_container>(SLAVE)FIFO_SYS.reset,(SLAVE)clk_0.clk_in_reset) 1 0 1 NJ
+preplace netloc EXPORT<net_container>FIFO_SYS</net_container>(SLAVE)FIFO_SYS.arm_2_esp32_fifo_out_csr,(SLAVE)ARM_2_ESP32_FIFO.out_csr) 1 0 3 NJ 140 NJ 230 NJ
+preplace netloc FAN_OUT<net_container>FIFO_SYS</net_container>(MASTER)clock_bridge_0.out_clk,(SLAVE)ARM_2_ESP32_FIFO.clk_out,(SLAVE)ESP32_2_ARM_FIFO.clk_in) 1 2 1 860
+preplace netloc FAN_OUT<net_container>FIFO_SYS</net_container>(SLAVE)ESP32_2_ARM_FIFO.clk_out,(SLAVE)hps_0.h2f_axi_clock,(SLAVE)ARM_2_ESP32_FIFO.clk_in,(SLAVE)UART_Clock.refclk,(MASTER)clk_0.clk,(SLAVE)hps_0.f2h_axi_clock,(SLAVE)hps_0.h2f_lw_axi_clock,(SLAVE)clock_bridge_0.in_clk) 1 1 2 430 350 800
+preplace netloc FAN_OUT<net_container>FIFO_SYS</net_container>(MASTER)hps_0.h2f_lw_axi_master,(SLAVE)ESP32_2_ARM_FIFO.out_csr,(SLAVE)ARM_2_ESP32_FIFO.in_csr) 1 2 1 780
+preplace netloc FAN_OUT<net_container>FIFO_SYS</net_container>(SLAVE)ESP32_2_ARM_FIFO.out,(MASTER)hps_0.h2f_axi_master,(SLAVE)ARM_2_ESP32_FIFO.in) 1 2 1 880
+levelinfo -pg 1 0 160 1210
+levelinfo -hier FIFO_SYS 170 200 590 950 1070

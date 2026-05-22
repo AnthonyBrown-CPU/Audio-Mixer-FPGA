@@ -1,0 +1,1563 @@
+// Copyright (C) 2019  Intel Corporation. All rights reserved.
+// Your use of Intel Corporation's design tools, logic functions 
+// and other software and tools, and any partner logic 
+// functions, and any output files from any of the foregoing 
+// (including device programming or simulation files), and any 
+// associated documentation or information are expressly subject 
+// to the terms and conditions of the Intel Program License 
+// Subscription Agreement, the Intel Quartus Prime License Agreement,
+// the Intel FPGA IP License Agreement, or other applicable license
+// agreement, including, without limitation, that your use is for
+// the sole purpose of programming logic devices manufactured by
+// Intel and sold by Intel or its authorized distributors.  Please
+// refer to the applicable agreement for further details, at
+// https://fpgasoftware.intel.com/eula.
+
+// VENDOR "Altera"
+// PROGRAM "Quartus Prime"
+// VERSION "Version 19.1.0 Build 670 09/22/2019 Patches 0.02std SJ Lite Edition"
+
+// DATE "09/07/2020 11:06:17"
+
+// 
+// Device: Altera 5CSEMA4U23C6 Package UFBGA672
+// 
+
+// 
+// This Verilog file should be used for ModelSim-Altera (Verilog) only
+// 
+
+`timescale 1 ps/ 1 ps
+
+module uart_rx (
+	i_Clock,
+	i_Rx_Serial,
+	o_Rx_DV,
+	o_Rx_Byte);
+input 	i_Clock;
+input 	i_Rx_Serial;
+output 	o_Rx_DV;
+output 	[7:0] o_Rx_Byte;
+
+wire gnd;
+wire vcc;
+wire unknown;
+
+assign gnd = 1'b0;
+assign vcc = 1'b1;
+assign unknown = 1'bx;
+
+tri1 devclrn;
+tri1 devpor;
+tri1 devoe;
+wire \o_Rx_DV~output_o ;
+wire \o_Rx_Byte[0]~output_o ;
+wire \o_Rx_Byte[1]~output_o ;
+wire \o_Rx_Byte[2]~output_o ;
+wire \o_Rx_Byte[3]~output_o ;
+wire \o_Rx_Byte[4]~output_o ;
+wire \o_Rx_Byte[5]~output_o ;
+wire \o_Rx_Byte[6]~output_o ;
+wire \o_Rx_Byte[7]~output_o ;
+wire \i_Clock~input_o ;
+wire \Add0~29_sumout ;
+wire \i_Rx_Serial~input_o ;
+wire \r_Rx_Data_R~0_combout ;
+wire \r_Rx_Data_R~q ;
+wire \r_Rx_Data~q ;
+wire \Equal0~1_combout ;
+wire \Add0~2 ;
+wire \Add0~5_sumout ;
+wire \r_Clock_Count[0]~1_combout ;
+wire \Add0~6 ;
+wire \Add0~9_sumout ;
+wire \Add0~10 ;
+wire \Add0~13_sumout ;
+wire \Add0~14 ;
+wire \Add0~17_sumout ;
+wire \r_SM_Main~9_combout ;
+wire \r_SM_Main.s_CLEANUP~q ;
+wire \Selector12~0_combout ;
+wire \r_SM_Main.000~q ;
+wire \Selector13~0_combout ;
+wire \r_SM_Main.s_RX_START_BIT~q ;
+wire \Selector11~0_combout ;
+wire \Selector10~0_combout ;
+wire \Selector9~0_combout ;
+wire \r_SM_Main.s_RX_STOP_BIT~1_combout ;
+wire \Selector14~0_combout ;
+wire \r_SM_Main.s_RX_DATA_BITS~q ;
+wire \r_Clock_Count[0]~0_combout ;
+wire \Add0~30 ;
+wire \Add0~25_sumout ;
+wire \Add0~26 ;
+wire \Add0~21_sumout ;
+wire \Add0~22 ;
+wire \Add0~1_sumout ;
+wire \Equal0~0_combout ;
+wire \r_SM_Main.s_RX_STOP_BIT~0_combout ;
+wire \r_SM_Main.s_RX_STOP_BIT~q ;
+wire \Selector0~0_combout ;
+wire \r_Rx_DV~q ;
+wire \r_Rx_Byte[0]~0_combout ;
+wire \Decoder0~0_combout ;
+wire \r_Rx_Byte[0]~1_combout ;
+wire \r_Rx_Byte[1]~2_combout ;
+wire \r_Rx_Byte[2]~3_combout ;
+wire \r_Rx_Byte[3]~4_combout ;
+wire \r_Rx_Byte[4]~5_combout ;
+wire \r_Rx_Byte[5]~6_combout ;
+wire \r_Rx_Byte[6]~7_combout ;
+wire \r_Rx_Byte[7]~8_combout ;
+wire [7:0] r_Clock_Count;
+wire [7:0] r_Rx_Byte;
+wire [2:0] r_Bit_Index;
+
+
+cyclonev_io_obuf \o_Rx_DV~output (
+	.i(\r_Rx_DV~q ),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\o_Rx_DV~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \o_Rx_DV~output .bus_hold = "false";
+defparam \o_Rx_DV~output .open_drain_output = "false";
+defparam \o_Rx_DV~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+cyclonev_io_obuf \o_Rx_Byte[0]~output (
+	.i(r_Rx_Byte[0]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\o_Rx_Byte[0]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \o_Rx_Byte[0]~output .bus_hold = "false";
+defparam \o_Rx_Byte[0]~output .open_drain_output = "false";
+defparam \o_Rx_Byte[0]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+cyclonev_io_obuf \o_Rx_Byte[1]~output (
+	.i(r_Rx_Byte[1]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\o_Rx_Byte[1]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \o_Rx_Byte[1]~output .bus_hold = "false";
+defparam \o_Rx_Byte[1]~output .open_drain_output = "false";
+defparam \o_Rx_Byte[1]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+cyclonev_io_obuf \o_Rx_Byte[2]~output (
+	.i(r_Rx_Byte[2]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\o_Rx_Byte[2]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \o_Rx_Byte[2]~output .bus_hold = "false";
+defparam \o_Rx_Byte[2]~output .open_drain_output = "false";
+defparam \o_Rx_Byte[2]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+cyclonev_io_obuf \o_Rx_Byte[3]~output (
+	.i(r_Rx_Byte[3]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\o_Rx_Byte[3]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \o_Rx_Byte[3]~output .bus_hold = "false";
+defparam \o_Rx_Byte[3]~output .open_drain_output = "false";
+defparam \o_Rx_Byte[3]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+cyclonev_io_obuf \o_Rx_Byte[4]~output (
+	.i(r_Rx_Byte[4]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\o_Rx_Byte[4]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \o_Rx_Byte[4]~output .bus_hold = "false";
+defparam \o_Rx_Byte[4]~output .open_drain_output = "false";
+defparam \o_Rx_Byte[4]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+cyclonev_io_obuf \o_Rx_Byte[5]~output (
+	.i(r_Rx_Byte[5]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\o_Rx_Byte[5]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \o_Rx_Byte[5]~output .bus_hold = "false";
+defparam \o_Rx_Byte[5]~output .open_drain_output = "false";
+defparam \o_Rx_Byte[5]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+cyclonev_io_obuf \o_Rx_Byte[6]~output (
+	.i(r_Rx_Byte[6]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\o_Rx_Byte[6]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \o_Rx_Byte[6]~output .bus_hold = "false";
+defparam \o_Rx_Byte[6]~output .open_drain_output = "false";
+defparam \o_Rx_Byte[6]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+cyclonev_io_obuf \o_Rx_Byte[7]~output (
+	.i(r_Rx_Byte[7]),
+	.oe(vcc),
+	.dynamicterminationcontrol(gnd),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.parallelterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\o_Rx_Byte[7]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \o_Rx_Byte[7]~output .bus_hold = "false";
+defparam \o_Rx_Byte[7]~output .open_drain_output = "false";
+defparam \o_Rx_Byte[7]~output .shift_series_termination_control = "false";
+// synopsys translate_on
+
+cyclonev_io_ibuf \i_Clock~input (
+	.i(i_Clock),
+	.ibar(gnd),
+	.dynamicterminationcontrol(gnd),
+	.o(\i_Clock~input_o ));
+// synopsys translate_off
+defparam \i_Clock~input .bus_hold = "false";
+defparam \i_Clock~input .simulate_z_as = "z";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Add0~29 (
+// Equation(s):
+// \Add0~29_sumout  = SUM(( r_Clock_Count[0] ) + ( VCC ) + ( !VCC ))
+// \Add0~30  = CARRY(( r_Clock_Count[0] ) + ( VCC ) + ( !VCC ))
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(!r_Clock_Count[0]),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(),
+	.sumout(\Add0~29_sumout ),
+	.cout(\Add0~30 ),
+	.shareout());
+// synopsys translate_off
+defparam \Add0~29 .extended_lut = "off";
+defparam \Add0~29 .lut_mask = 64'h00000000000000FF;
+defparam \Add0~29 .shared_arith = "off";
+// synopsys translate_on
+
+cyclonev_io_ibuf \i_Rx_Serial~input (
+	.i(i_Rx_Serial),
+	.ibar(gnd),
+	.dynamicterminationcontrol(gnd),
+	.o(\i_Rx_Serial~input_o ));
+// synopsys translate_off
+defparam \i_Rx_Serial~input .bus_hold = "false";
+defparam \i_Rx_Serial~input .simulate_z_as = "z";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_Rx_Data_R~0 (
+// Equation(s):
+// \r_Rx_Data_R~0_combout  = !\i_Rx_Serial~input_o 
+
+	.dataa(!\i_Rx_Serial~input_o ),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_Rx_Data_R~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_Rx_Data_R~0 .extended_lut = "off";
+defparam \r_Rx_Data_R~0 .lut_mask = 64'hAAAAAAAAAAAAAAAA;
+defparam \r_Rx_Data_R~0 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas r_Rx_Data_R(
+	.clk(\i_Clock~input_o ),
+	.d(\r_Rx_Data_R~0_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\r_Rx_Data_R~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam r_Rx_Data_R.is_wysiwyg = "true";
+defparam r_Rx_Data_R.power_up = "low";
+// synopsys translate_on
+
+dffeas r_Rx_Data(
+	.clk(\i_Clock~input_o ),
+	.d(\r_Rx_Data_R~q ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\r_Rx_Data~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam r_Rx_Data.is_wysiwyg = "true";
+defparam r_Rx_Data.power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Equal0~1 (
+// Equation(s):
+// \Equal0~1_combout  = (r_Clock_Count[2] & (!r_Clock_Count[1] & !r_Clock_Count[0]))
+
+	.dataa(!r_Clock_Count[2]),
+	.datab(!r_Clock_Count[1]),
+	.datac(!r_Clock_Count[0]),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\Equal0~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \Equal0~1 .extended_lut = "off";
+defparam \Equal0~1 .lut_mask = 64'h4040404040404040;
+defparam \Equal0~1 .shared_arith = "off";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Add0~1 (
+// Equation(s):
+// \Add0~1_sumout  = SUM(( r_Clock_Count[3] ) + ( GND ) + ( \Add0~22  ))
+// \Add0~2  = CARRY(( r_Clock_Count[3] ) + ( GND ) + ( \Add0~22  ))
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(!r_Clock_Count[3]),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(\Add0~22 ),
+	.sharein(gnd),
+	.combout(),
+	.sumout(\Add0~1_sumout ),
+	.cout(\Add0~2 ),
+	.shareout());
+// synopsys translate_off
+defparam \Add0~1 .extended_lut = "off";
+defparam \Add0~1 .lut_mask = 64'h0000FFFF000000FF;
+defparam \Add0~1 .shared_arith = "off";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Add0~5 (
+// Equation(s):
+// \Add0~5_sumout  = SUM(( r_Clock_Count[4] ) + ( GND ) + ( \Add0~2  ))
+// \Add0~6  = CARRY(( r_Clock_Count[4] ) + ( GND ) + ( \Add0~2  ))
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(!r_Clock_Count[4]),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(\Add0~2 ),
+	.sharein(gnd),
+	.combout(),
+	.sumout(\Add0~5_sumout ),
+	.cout(\Add0~6 ),
+	.shareout());
+// synopsys translate_off
+defparam \Add0~5 .extended_lut = "off";
+defparam \Add0~5 .lut_mask = 64'h0000FFFF000000FF;
+defparam \Add0~5 .shared_arith = "off";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_Clock_Count[0]~1 (
+// Equation(s):
+// \r_Clock_Count[0]~1_combout  = ( !\r_SM_Main.s_CLEANUP~q  & ( (!\Equal0~0_combout ) # ((!\r_SM_Main.s_RX_START_BIT~q ) # ((!\Equal0~1_combout ) # (\r_Rx_Data~q ))) ) )
+
+	.dataa(!\Equal0~0_combout ),
+	.datab(!\r_SM_Main.s_RX_START_BIT~q ),
+	.datac(!\r_Rx_Data~q ),
+	.datad(!\Equal0~1_combout ),
+	.datae(!\r_SM_Main.s_CLEANUP~q ),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_Clock_Count[0]~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_Clock_Count[0]~1 .extended_lut = "off";
+defparam \r_Clock_Count[0]~1 .lut_mask = 64'hFFEF0000FFEF0000;
+defparam \r_Clock_Count[0]~1 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Clock_Count[4] (
+	.clk(\i_Clock~input_o ),
+	.d(\Add0~5_sumout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(\r_Clock_Count[0]~0_combout ),
+	.sload(gnd),
+	.ena(\r_Clock_Count[0]~1_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Clock_Count[4]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Clock_Count[4] .is_wysiwyg = "true";
+defparam \r_Clock_Count[4] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Add0~9 (
+// Equation(s):
+// \Add0~9_sumout  = SUM(( r_Clock_Count[5] ) + ( GND ) + ( \Add0~6  ))
+// \Add0~10  = CARRY(( r_Clock_Count[5] ) + ( GND ) + ( \Add0~6  ))
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(!r_Clock_Count[5]),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(\Add0~6 ),
+	.sharein(gnd),
+	.combout(),
+	.sumout(\Add0~9_sumout ),
+	.cout(\Add0~10 ),
+	.shareout());
+// synopsys translate_off
+defparam \Add0~9 .extended_lut = "off";
+defparam \Add0~9 .lut_mask = 64'h0000FFFF000000FF;
+defparam \Add0~9 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Clock_Count[5] (
+	.clk(\i_Clock~input_o ),
+	.d(\Add0~9_sumout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(\r_Clock_Count[0]~0_combout ),
+	.sload(gnd),
+	.ena(\r_Clock_Count[0]~1_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Clock_Count[5]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Clock_Count[5] .is_wysiwyg = "true";
+defparam \r_Clock_Count[5] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Add0~13 (
+// Equation(s):
+// \Add0~13_sumout  = SUM(( r_Clock_Count[6] ) + ( GND ) + ( \Add0~10  ))
+// \Add0~14  = CARRY(( r_Clock_Count[6] ) + ( GND ) + ( \Add0~10  ))
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(!r_Clock_Count[6]),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(\Add0~10 ),
+	.sharein(gnd),
+	.combout(),
+	.sumout(\Add0~13_sumout ),
+	.cout(\Add0~14 ),
+	.shareout());
+// synopsys translate_off
+defparam \Add0~13 .extended_lut = "off";
+defparam \Add0~13 .lut_mask = 64'h0000FFFF000000FF;
+defparam \Add0~13 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Clock_Count[6] (
+	.clk(\i_Clock~input_o ),
+	.d(\Add0~13_sumout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(\r_Clock_Count[0]~0_combout ),
+	.sload(gnd),
+	.ena(\r_Clock_Count[0]~1_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Clock_Count[6]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Clock_Count[6] .is_wysiwyg = "true";
+defparam \r_Clock_Count[6] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Add0~17 (
+// Equation(s):
+// \Add0~17_sumout  = SUM(( r_Clock_Count[7] ) + ( GND ) + ( \Add0~14  ))
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(!r_Clock_Count[7]),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(\Add0~14 ),
+	.sharein(gnd),
+	.combout(),
+	.sumout(\Add0~17_sumout ),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \Add0~17 .extended_lut = "off";
+defparam \Add0~17 .lut_mask = 64'h0000FFFF000000FF;
+defparam \Add0~17 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Clock_Count[7] (
+	.clk(\i_Clock~input_o ),
+	.d(\Add0~17_sumout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(\r_Clock_Count[0]~0_combout ),
+	.sload(gnd),
+	.ena(\r_Clock_Count[0]~1_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Clock_Count[7]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Clock_Count[7] .is_wysiwyg = "true";
+defparam \r_Clock_Count[7] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_SM_Main~9 (
+// Equation(s):
+// \r_SM_Main~9_combout  = ( r_Clock_Count[6] & ( r_Clock_Count[7] & ( \r_SM_Main.s_RX_STOP_BIT~q  ) ) ) # ( !r_Clock_Count[6] & ( r_Clock_Count[7] & ( \r_SM_Main.s_RX_STOP_BIT~q  ) ) ) # ( r_Clock_Count[6] & ( !r_Clock_Count[7] & ( 
+// \r_SM_Main.s_RX_STOP_BIT~q  ) ) ) # ( !r_Clock_Count[6] & ( !r_Clock_Count[7] & ( (\r_SM_Main.s_RX_STOP_BIT~q  & (((r_Clock_Count[5]) # (r_Clock_Count[4])) # (r_Clock_Count[3]))) ) ) )
+
+	.dataa(!\r_SM_Main.s_RX_STOP_BIT~q ),
+	.datab(!r_Clock_Count[3]),
+	.datac(!r_Clock_Count[4]),
+	.datad(!r_Clock_Count[5]),
+	.datae(!r_Clock_Count[6]),
+	.dataf(!r_Clock_Count[7]),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_SM_Main~9_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_SM_Main~9 .extended_lut = "off";
+defparam \r_SM_Main~9 .lut_mask = 64'h1555555555555555;
+defparam \r_SM_Main~9 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_SM_Main.s_CLEANUP (
+	.clk(\i_Clock~input_o ),
+	.d(\r_SM_Main~9_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\r_SM_Main.s_CLEANUP~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_SM_Main.s_CLEANUP .is_wysiwyg = "true";
+defparam \r_SM_Main.s_CLEANUP .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Selector12~0 (
+// Equation(s):
+// \Selector12~0_combout  = ( \Equal0~1_combout  & ( !\r_SM_Main.s_CLEANUP~q  & ( ((\r_SM_Main.000~q  & ((!\Equal0~0_combout ) # (!\r_SM_Main.s_RX_START_BIT~q )))) # (\r_Rx_Data~q ) ) ) ) # ( !\Equal0~1_combout  & ( !\r_SM_Main.s_CLEANUP~q  & ( 
+// (\r_SM_Main.000~q ) # (\r_Rx_Data~q ) ) ) )
+
+	.dataa(!\Equal0~0_combout ),
+	.datab(!\r_SM_Main.s_RX_START_BIT~q ),
+	.datac(!\r_Rx_Data~q ),
+	.datad(!\r_SM_Main.000~q ),
+	.datae(!\Equal0~1_combout ),
+	.dataf(!\r_SM_Main.s_CLEANUP~q ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\Selector12~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \Selector12~0 .extended_lut = "off";
+defparam \Selector12~0 .lut_mask = 64'h0FFF0FEF00000000;
+defparam \Selector12~0 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_SM_Main.000 (
+	.clk(\i_Clock~input_o ),
+	.d(\Selector12~0_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\r_SM_Main.000~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_SM_Main.000 .is_wysiwyg = "true";
+defparam \r_SM_Main.000 .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Selector13~0 (
+// Equation(s):
+// \Selector13~0_combout  = ( \Equal0~1_combout  & ( (!\Equal0~0_combout  & (((\r_Rx_Data~q  & !\r_SM_Main.000~q )) # (\r_SM_Main.s_RX_START_BIT~q ))) # (\Equal0~0_combout  & (((\r_Rx_Data~q  & !\r_SM_Main.000~q )))) ) ) # ( !\Equal0~1_combout  & ( 
+// ((\r_Rx_Data~q  & !\r_SM_Main.000~q )) # (\r_SM_Main.s_RX_START_BIT~q ) ) )
+
+	.dataa(!\Equal0~0_combout ),
+	.datab(!\r_SM_Main.s_RX_START_BIT~q ),
+	.datac(!\r_Rx_Data~q ),
+	.datad(!\r_SM_Main.000~q ),
+	.datae(!\Equal0~1_combout ),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\Selector13~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \Selector13~0 .extended_lut = "off";
+defparam \Selector13~0 .lut_mask = 64'h3F332F223F332F22;
+defparam \Selector13~0 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_SM_Main.s_RX_START_BIT (
+	.clk(\i_Clock~input_o ),
+	.d(\Selector13~0_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\r_SM_Main.s_RX_START_BIT~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_SM_Main.s_RX_START_BIT .is_wysiwyg = "true";
+defparam \r_SM_Main.s_RX_START_BIT .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Selector11~0 (
+// Equation(s):
+// \Selector11~0_combout  = (!\r_SM_Main.s_RX_DATA_BITS~q  & (((r_Bit_Index[0] & \r_SM_Main.000~q )))) # (\r_SM_Main.s_RX_DATA_BITS~q  & (!\Equal0~0_combout  $ ((r_Bit_Index[0]))))
+
+	.dataa(!\Equal0~0_combout ),
+	.datab(!\r_SM_Main.s_RX_DATA_BITS~q ),
+	.datac(!r_Bit_Index[0]),
+	.datad(!\r_SM_Main.000~q ),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\Selector11~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \Selector11~0 .extended_lut = "off";
+defparam \Selector11~0 .lut_mask = 64'h212D212D212D212D;
+defparam \Selector11~0 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Bit_Index[0] (
+	.clk(\i_Clock~input_o ),
+	.d(\Selector11~0_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Bit_Index[0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Bit_Index[0] .is_wysiwyg = "true";
+defparam \r_Bit_Index[0] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Selector10~0 (
+// Equation(s):
+// \Selector10~0_combout  = ( \r_SM_Main.000~q  & ( !r_Bit_Index[1] $ ((((!\r_SM_Main.s_RX_DATA_BITS~q ) # (!r_Bit_Index[0])) # (\Equal0~0_combout ))) ) ) # ( !\r_SM_Main.000~q  & ( (\r_SM_Main.s_RX_DATA_BITS~q  & (!r_Bit_Index[1] $ (((!r_Bit_Index[0]) # 
+// (\Equal0~0_combout ))))) ) )
+
+	.dataa(!\Equal0~0_combout ),
+	.datab(!\r_SM_Main.s_RX_DATA_BITS~q ),
+	.datac(!r_Bit_Index[0]),
+	.datad(!r_Bit_Index[1]),
+	.datae(!\r_SM_Main.000~q ),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\Selector10~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \Selector10~0 .extended_lut = "off";
+defparam \Selector10~0 .lut_mask = 64'h023102FD023102FD;
+defparam \Selector10~0 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Bit_Index[1] (
+	.clk(\i_Clock~input_o ),
+	.d(\Selector10~0_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Bit_Index[1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Bit_Index[1] .is_wysiwyg = "true";
+defparam \r_Bit_Index[1] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Selector9~0 (
+// Equation(s):
+// \Selector9~0_combout  = ( r_Bit_Index[2] & ( \r_SM_Main.000~q  & ( ((!\r_SM_Main.s_RX_DATA_BITS~q ) # ((!r_Bit_Index[0]) # (!r_Bit_Index[1]))) # (\Equal0~0_combout ) ) ) ) # ( !r_Bit_Index[2] & ( \r_SM_Main.000~q  & ( (!\Equal0~0_combout  & 
+// (\r_SM_Main.s_RX_DATA_BITS~q  & (r_Bit_Index[0] & r_Bit_Index[1]))) ) ) ) # ( r_Bit_Index[2] & ( !\r_SM_Main.000~q  & ( (\r_SM_Main.s_RX_DATA_BITS~q  & (((!r_Bit_Index[0]) # (!r_Bit_Index[1])) # (\Equal0~0_combout ))) ) ) ) # ( !r_Bit_Index[2] & ( 
+// !\r_SM_Main.000~q  & ( (!\Equal0~0_combout  & (\r_SM_Main.s_RX_DATA_BITS~q  & (r_Bit_Index[0] & r_Bit_Index[1]))) ) ) )
+
+	.dataa(!\Equal0~0_combout ),
+	.datab(!\r_SM_Main.s_RX_DATA_BITS~q ),
+	.datac(!r_Bit_Index[0]),
+	.datad(!r_Bit_Index[1]),
+	.datae(!r_Bit_Index[2]),
+	.dataf(!\r_SM_Main.000~q ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\Selector9~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \Selector9~0 .extended_lut = "off";
+defparam \Selector9~0 .lut_mask = 64'h000233310002FFFD;
+defparam \Selector9~0 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Bit_Index[2] (
+	.clk(\i_Clock~input_o ),
+	.d(\Selector9~0_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Bit_Index[2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Bit_Index[2] .is_wysiwyg = "true";
+defparam \r_Bit_Index[2] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_SM_Main.s_RX_STOP_BIT~1 (
+// Equation(s):
+// \r_SM_Main.s_RX_STOP_BIT~1_combout  = (r_Bit_Index[0] & (r_Bit_Index[1] & r_Bit_Index[2]))
+
+	.dataa(!r_Bit_Index[0]),
+	.datab(!r_Bit_Index[1]),
+	.datac(!r_Bit_Index[2]),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_SM_Main.s_RX_STOP_BIT~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_SM_Main.s_RX_STOP_BIT~1 .extended_lut = "off";
+defparam \r_SM_Main.s_RX_STOP_BIT~1 .lut_mask = 64'h0101010101010101;
+defparam \r_SM_Main.s_RX_STOP_BIT~1 .shared_arith = "off";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Selector14~0 (
+// Equation(s):
+// \Selector14~0_combout  = ( \r_SM_Main.s_RX_STOP_BIT~1_combout  & ( \Equal0~1_combout  & ( (\Equal0~0_combout  & (((\r_SM_Main.s_RX_START_BIT~q  & \r_Rx_Data~q )) # (\r_SM_Main.s_RX_DATA_BITS~q ))) ) ) ) # ( !\r_SM_Main.s_RX_STOP_BIT~1_combout  & ( 
+// \Equal0~1_combout  & ( ((\Equal0~0_combout  & (\r_SM_Main.s_RX_START_BIT~q  & \r_Rx_Data~q ))) # (\r_SM_Main.s_RX_DATA_BITS~q ) ) ) ) # ( \r_SM_Main.s_RX_STOP_BIT~1_combout  & ( !\Equal0~1_combout  & ( (\Equal0~0_combout  & \r_SM_Main.s_RX_DATA_BITS~q ) ) 
+// ) ) # ( !\r_SM_Main.s_RX_STOP_BIT~1_combout  & ( !\Equal0~1_combout  & ( \r_SM_Main.s_RX_DATA_BITS~q  ) ) )
+
+	.dataa(!\Equal0~0_combout ),
+	.datab(!\r_SM_Main.s_RX_START_BIT~q ),
+	.datac(!\r_SM_Main.s_RX_DATA_BITS~q ),
+	.datad(!\r_Rx_Data~q ),
+	.datae(!\r_SM_Main.s_RX_STOP_BIT~1_combout ),
+	.dataf(!\Equal0~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\Selector14~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \Selector14~0 .extended_lut = "off";
+defparam \Selector14~0 .lut_mask = 64'h0F0F05050F1F0515;
+defparam \Selector14~0 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_SM_Main.s_RX_DATA_BITS (
+	.clk(\i_Clock~input_o ),
+	.d(\Selector14~0_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\r_SM_Main.s_RX_DATA_BITS~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_SM_Main.s_RX_DATA_BITS .is_wysiwyg = "true";
+defparam \r_SM_Main.s_RX_DATA_BITS .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_Clock_Count[0]~0 (
+// Equation(s):
+// \r_Clock_Count[0]~0_combout  = ( \r_SM_Main.000~q  & ( \Equal0~1_combout  & ( (!\Equal0~0_combout  & (((\r_SM_Main.s_RX_DATA_BITS~q )) # (\r_SM_Main.s_RX_STOP_BIT~q ))) # (\Equal0~0_combout  & (((\r_SM_Main.s_RX_START_BIT~q )))) ) ) ) # ( 
+// !\r_SM_Main.000~q  & ( \Equal0~1_combout  & ( (!\Equal0~0_combout  & (!\r_SM_Main.s_RX_STOP_BIT~q  & ((!\r_SM_Main.s_RX_DATA_BITS~q )))) # (\Equal0~0_combout  & (((!\r_SM_Main.s_RX_START_BIT~q )))) ) ) ) # ( \r_SM_Main.000~q  & ( !\Equal0~1_combout  & ( 
+// (!\Equal0~0_combout  & ((\r_SM_Main.s_RX_DATA_BITS~q ) # (\r_SM_Main.s_RX_STOP_BIT~q ))) ) ) ) # ( !\r_SM_Main.000~q  & ( !\Equal0~1_combout  & ( ((!\r_SM_Main.s_RX_STOP_BIT~q  & !\r_SM_Main.s_RX_DATA_BITS~q )) # (\Equal0~0_combout ) ) ) )
+
+	.dataa(!\r_SM_Main.s_RX_STOP_BIT~q ),
+	.datab(!\Equal0~0_combout ),
+	.datac(!\r_SM_Main.s_RX_START_BIT~q ),
+	.datad(!\r_SM_Main.s_RX_DATA_BITS~q ),
+	.datae(!\r_SM_Main.000~q ),
+	.dataf(!\Equal0~1_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_Clock_Count[0]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_Clock_Count[0]~0 .extended_lut = "off";
+defparam \r_Clock_Count[0]~0 .lut_mask = 64'hBB3344CCB83047CF;
+defparam \r_Clock_Count[0]~0 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Clock_Count[0] (
+	.clk(\i_Clock~input_o ),
+	.d(\Add0~29_sumout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(\r_Clock_Count[0]~0_combout ),
+	.sload(gnd),
+	.ena(\r_Clock_Count[0]~1_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Clock_Count[0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Clock_Count[0] .is_wysiwyg = "true";
+defparam \r_Clock_Count[0] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Add0~25 (
+// Equation(s):
+// \Add0~25_sumout  = SUM(( r_Clock_Count[1] ) + ( GND ) + ( \Add0~30  ))
+// \Add0~26  = CARRY(( r_Clock_Count[1] ) + ( GND ) + ( \Add0~30  ))
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(!r_Clock_Count[1]),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(\Add0~30 ),
+	.sharein(gnd),
+	.combout(),
+	.sumout(\Add0~25_sumout ),
+	.cout(\Add0~26 ),
+	.shareout());
+// synopsys translate_off
+defparam \Add0~25 .extended_lut = "off";
+defparam \Add0~25 .lut_mask = 64'h0000FFFF000000FF;
+defparam \Add0~25 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Clock_Count[1] (
+	.clk(\i_Clock~input_o ),
+	.d(\Add0~25_sumout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(\r_Clock_Count[0]~0_combout ),
+	.sload(gnd),
+	.ena(\r_Clock_Count[0]~1_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Clock_Count[1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Clock_Count[1] .is_wysiwyg = "true";
+defparam \r_Clock_Count[1] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Add0~21 (
+// Equation(s):
+// \Add0~21_sumout  = SUM(( r_Clock_Count[2] ) + ( GND ) + ( \Add0~26  ))
+// \Add0~22  = CARRY(( r_Clock_Count[2] ) + ( GND ) + ( \Add0~26  ))
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(!r_Clock_Count[2]),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(\Add0~26 ),
+	.sharein(gnd),
+	.combout(),
+	.sumout(\Add0~21_sumout ),
+	.cout(\Add0~22 ),
+	.shareout());
+// synopsys translate_off
+defparam \Add0~21 .extended_lut = "off";
+defparam \Add0~21 .lut_mask = 64'h0000FFFF000000FF;
+defparam \Add0~21 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Clock_Count[2] (
+	.clk(\i_Clock~input_o ),
+	.d(\Add0~21_sumout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(\r_Clock_Count[0]~0_combout ),
+	.sload(gnd),
+	.ena(\r_Clock_Count[0]~1_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Clock_Count[2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Clock_Count[2] .is_wysiwyg = "true";
+defparam \r_Clock_Count[2] .power_up = "low";
+// synopsys translate_on
+
+dffeas \r_Clock_Count[3] (
+	.clk(\i_Clock~input_o ),
+	.d(\Add0~1_sumout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(\r_Clock_Count[0]~0_combout ),
+	.sload(gnd),
+	.ena(\r_Clock_Count[0]~1_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Clock_Count[3]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Clock_Count[3] .is_wysiwyg = "true";
+defparam \r_Clock_Count[3] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Equal0~0 (
+// Equation(s):
+// \Equal0~0_combout  = ( !r_Clock_Count[7] & ( (!r_Clock_Count[3] & (!r_Clock_Count[4] & (!r_Clock_Count[5] & !r_Clock_Count[6]))) ) )
+
+	.dataa(!r_Clock_Count[3]),
+	.datab(!r_Clock_Count[4]),
+	.datac(!r_Clock_Count[5]),
+	.datad(!r_Clock_Count[6]),
+	.datae(!r_Clock_Count[7]),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\Equal0~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \Equal0~0 .extended_lut = "off";
+defparam \Equal0~0 .lut_mask = 64'h8000000080000000;
+defparam \Equal0~0 .shared_arith = "off";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_SM_Main.s_RX_STOP_BIT~0 (
+// Equation(s):
+// \r_SM_Main.s_RX_STOP_BIT~0_combout  = ( r_Bit_Index[1] & ( r_Bit_Index[2] & ( (!\Equal0~0_combout  & (((\r_SM_Main.s_RX_DATA_BITS~q  & r_Bit_Index[0])))) # (\Equal0~0_combout  & (\r_SM_Main.s_RX_STOP_BIT~q )) ) ) ) # ( !r_Bit_Index[1] & ( r_Bit_Index[2] & 
+// ( (\r_SM_Main.s_RX_STOP_BIT~q  & \Equal0~0_combout ) ) ) ) # ( r_Bit_Index[1] & ( !r_Bit_Index[2] & ( (\r_SM_Main.s_RX_STOP_BIT~q  & \Equal0~0_combout ) ) ) ) # ( !r_Bit_Index[1] & ( !r_Bit_Index[2] & ( (\r_SM_Main.s_RX_STOP_BIT~q  & \Equal0~0_combout ) ) 
+// ) )
+
+	.dataa(!\r_SM_Main.s_RX_STOP_BIT~q ),
+	.datab(!\Equal0~0_combout ),
+	.datac(!\r_SM_Main.s_RX_DATA_BITS~q ),
+	.datad(!r_Bit_Index[0]),
+	.datae(!r_Bit_Index[1]),
+	.dataf(!r_Bit_Index[2]),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_SM_Main.s_RX_STOP_BIT~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_SM_Main.s_RX_STOP_BIT~0 .extended_lut = "off";
+defparam \r_SM_Main.s_RX_STOP_BIT~0 .lut_mask = 64'h111111111111111D;
+defparam \r_SM_Main.s_RX_STOP_BIT~0 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_SM_Main.s_RX_STOP_BIT (
+	.clk(\i_Clock~input_o ),
+	.d(\r_SM_Main.s_RX_STOP_BIT~0_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\r_SM_Main.s_RX_STOP_BIT~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_SM_Main.s_RX_STOP_BIT .is_wysiwyg = "true";
+defparam \r_SM_Main.s_RX_STOP_BIT .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Selector0~0 (
+// Equation(s):
+// \Selector0~0_combout  = ( \r_SM_Main.s_RX_DATA_BITS~q  & ( ((\r_SM_Main.s_RX_STOP_BIT~q  & !\Equal0~0_combout )) # (\r_Rx_DV~q ) ) ) # ( !\r_SM_Main.s_RX_DATA_BITS~q  & ( (!\r_Rx_DV~q  & (\r_SM_Main.s_RX_STOP_BIT~q  & (!\Equal0~0_combout ))) # (\r_Rx_DV~q 
+//  & (((\r_SM_Main.s_RX_START_BIT~q )) # (\r_SM_Main.s_RX_STOP_BIT~q ))) ) )
+
+	.dataa(!\r_Rx_DV~q ),
+	.datab(!\r_SM_Main.s_RX_STOP_BIT~q ),
+	.datac(!\Equal0~0_combout ),
+	.datad(!\r_SM_Main.s_RX_START_BIT~q ),
+	.datae(!\r_SM_Main.s_RX_DATA_BITS~q ),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\Selector0~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \Selector0~0 .extended_lut = "off";
+defparam \Selector0~0 .lut_mask = 64'h3175757531757575;
+defparam \Selector0~0 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas r_Rx_DV(
+	.clk(\i_Clock~input_o ),
+	.d(\Selector0~0_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\r_Rx_DV~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam r_Rx_DV.is_wysiwyg = "true";
+defparam r_Rx_DV.power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_Rx_Byte[0]~0 (
+// Equation(s):
+// \r_Rx_Byte[0]~0_combout  = (!r_Bit_Index[0] & !r_Bit_Index[1])
+
+	.dataa(!r_Bit_Index[0]),
+	.datab(!r_Bit_Index[1]),
+	.datac(gnd),
+	.datad(gnd),
+	.datae(gnd),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_Rx_Byte[0]~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_Rx_Byte[0]~0 .extended_lut = "off";
+defparam \r_Rx_Byte[0]~0 .lut_mask = 64'h8888888888888888;
+defparam \r_Rx_Byte[0]~0 .shared_arith = "off";
+// synopsys translate_on
+
+cyclonev_lcell_comb \Decoder0~0 (
+// Equation(s):
+// \Decoder0~0_combout  = ( r_Clock_Count[7] & ( \r_SM_Main.s_RX_DATA_BITS~q  ) ) # ( !r_Clock_Count[7] & ( \r_SM_Main.s_RX_DATA_BITS~q  & ( (((r_Clock_Count[6]) # (r_Clock_Count[5])) # (r_Clock_Count[4])) # (r_Clock_Count[3]) ) ) )
+
+	.dataa(!r_Clock_Count[3]),
+	.datab(!r_Clock_Count[4]),
+	.datac(!r_Clock_Count[5]),
+	.datad(!r_Clock_Count[6]),
+	.datae(!r_Clock_Count[7]),
+	.dataf(!\r_SM_Main.s_RX_DATA_BITS~q ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\Decoder0~0_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \Decoder0~0 .extended_lut = "off";
+defparam \Decoder0~0 .lut_mask = 64'h000000007FFFFFFF;
+defparam \Decoder0~0 .shared_arith = "off";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_Rx_Byte[0]~1 (
+// Equation(s):
+// \r_Rx_Byte[0]~1_combout  = ( \Decoder0~0_combout  & ( (!\r_Rx_Byte[0]~0_combout  & (r_Rx_Byte[0])) # (\r_Rx_Byte[0]~0_combout  & ((!r_Bit_Index[2] & ((!\r_Rx_Data~q ))) # (r_Bit_Index[2] & (r_Rx_Byte[0])))) ) ) # ( !\Decoder0~0_combout  & ( r_Rx_Byte[0] ) 
+// )
+
+	.dataa(!r_Rx_Byte[0]),
+	.datab(!\r_Rx_Byte[0]~0_combout ),
+	.datac(!r_Bit_Index[2]),
+	.datad(!\r_Rx_Data~q ),
+	.datae(!\Decoder0~0_combout ),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_Rx_Byte[0]~1_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_Rx_Byte[0]~1 .extended_lut = "off";
+defparam \r_Rx_Byte[0]~1 .lut_mask = 64'h5555754555557545;
+defparam \r_Rx_Byte[0]~1 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Rx_Byte[0] (
+	.clk(\i_Clock~input_o ),
+	.d(\r_Rx_Byte[0]~1_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Rx_Byte[0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Rx_Byte[0] .is_wysiwyg = "true";
+defparam \r_Rx_Byte[0] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_Rx_Byte[1]~2 (
+// Equation(s):
+// \r_Rx_Byte[1]~2_combout  = ( \r_Rx_Data~q  & ( \Decoder0~0_combout  & ( (r_Rx_Byte[1] & ((!r_Bit_Index[0]) # ((r_Bit_Index[2]) # (r_Bit_Index[1])))) ) ) ) # ( !\r_Rx_Data~q  & ( \Decoder0~0_combout  & ( ((r_Bit_Index[0] & (!r_Bit_Index[1] & 
+// !r_Bit_Index[2]))) # (r_Rx_Byte[1]) ) ) ) # ( \r_Rx_Data~q  & ( !\Decoder0~0_combout  & ( r_Rx_Byte[1] ) ) ) # ( !\r_Rx_Data~q  & ( !\Decoder0~0_combout  & ( r_Rx_Byte[1] ) ) )
+
+	.dataa(!r_Rx_Byte[1]),
+	.datab(!r_Bit_Index[0]),
+	.datac(!r_Bit_Index[1]),
+	.datad(!r_Bit_Index[2]),
+	.datae(!\r_Rx_Data~q ),
+	.dataf(!\Decoder0~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_Rx_Byte[1]~2_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_Rx_Byte[1]~2 .extended_lut = "off";
+defparam \r_Rx_Byte[1]~2 .lut_mask = 64'h5555555575554555;
+defparam \r_Rx_Byte[1]~2 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Rx_Byte[1] (
+	.clk(\i_Clock~input_o ),
+	.d(\r_Rx_Byte[1]~2_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Rx_Byte[1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Rx_Byte[1] .is_wysiwyg = "true";
+defparam \r_Rx_Byte[1] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_Rx_Byte[2]~3 (
+// Equation(s):
+// \r_Rx_Byte[2]~3_combout  = ( \r_Rx_Data~q  & ( \Decoder0~0_combout  & ( (r_Rx_Byte[2] & (((!r_Bit_Index[1]) # (r_Bit_Index[2])) # (r_Bit_Index[0]))) ) ) ) # ( !\r_Rx_Data~q  & ( \Decoder0~0_combout  & ( ((!r_Bit_Index[0] & (r_Bit_Index[1] & 
+// !r_Bit_Index[2]))) # (r_Rx_Byte[2]) ) ) ) # ( \r_Rx_Data~q  & ( !\Decoder0~0_combout  & ( r_Rx_Byte[2] ) ) ) # ( !\r_Rx_Data~q  & ( !\Decoder0~0_combout  & ( r_Rx_Byte[2] ) ) )
+
+	.dataa(!r_Rx_Byte[2]),
+	.datab(!r_Bit_Index[0]),
+	.datac(!r_Bit_Index[1]),
+	.datad(!r_Bit_Index[2]),
+	.datae(!\r_Rx_Data~q ),
+	.dataf(!\Decoder0~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_Rx_Byte[2]~3_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_Rx_Byte[2]~3 .extended_lut = "off";
+defparam \r_Rx_Byte[2]~3 .lut_mask = 64'h555555555D555155;
+defparam \r_Rx_Byte[2]~3 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Rx_Byte[2] (
+	.clk(\i_Clock~input_o ),
+	.d(\r_Rx_Byte[2]~3_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Rx_Byte[2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Rx_Byte[2] .is_wysiwyg = "true";
+defparam \r_Rx_Byte[2] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_Rx_Byte[3]~4 (
+// Equation(s):
+// \r_Rx_Byte[3]~4_combout  = ( \r_Rx_Data~q  & ( \Decoder0~0_combout  & ( (r_Rx_Byte[3] & ((!r_Bit_Index[0]) # ((!r_Bit_Index[1]) # (r_Bit_Index[2])))) ) ) ) # ( !\r_Rx_Data~q  & ( \Decoder0~0_combout  & ( ((r_Bit_Index[0] & (r_Bit_Index[1] & 
+// !r_Bit_Index[2]))) # (r_Rx_Byte[3]) ) ) ) # ( \r_Rx_Data~q  & ( !\Decoder0~0_combout  & ( r_Rx_Byte[3] ) ) ) # ( !\r_Rx_Data~q  & ( !\Decoder0~0_combout  & ( r_Rx_Byte[3] ) ) )
+
+	.dataa(!r_Rx_Byte[3]),
+	.datab(!r_Bit_Index[0]),
+	.datac(!r_Bit_Index[1]),
+	.datad(!r_Bit_Index[2]),
+	.datae(!\r_Rx_Data~q ),
+	.dataf(!\Decoder0~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_Rx_Byte[3]~4_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_Rx_Byte[3]~4 .extended_lut = "off";
+defparam \r_Rx_Byte[3]~4 .lut_mask = 64'h5555555557555455;
+defparam \r_Rx_Byte[3]~4 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Rx_Byte[3] (
+	.clk(\i_Clock~input_o ),
+	.d(\r_Rx_Byte[3]~4_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Rx_Byte[3]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Rx_Byte[3] .is_wysiwyg = "true";
+defparam \r_Rx_Byte[3] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_Rx_Byte[4]~5 (
+// Equation(s):
+// \r_Rx_Byte[4]~5_combout  = ( \Decoder0~0_combout  & ( (!\r_Rx_Byte[0]~0_combout  & (r_Rx_Byte[4])) # (\r_Rx_Byte[0]~0_combout  & ((!r_Bit_Index[2] & (r_Rx_Byte[4])) # (r_Bit_Index[2] & ((!\r_Rx_Data~q ))))) ) ) # ( !\Decoder0~0_combout  & ( r_Rx_Byte[4] ) 
+// )
+
+	.dataa(!r_Rx_Byte[4]),
+	.datab(!\r_Rx_Byte[0]~0_combout ),
+	.datac(!r_Bit_Index[2]),
+	.datad(!\r_Rx_Data~q ),
+	.datae(!\Decoder0~0_combout ),
+	.dataf(gnd),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_Rx_Byte[4]~5_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_Rx_Byte[4]~5 .extended_lut = "off";
+defparam \r_Rx_Byte[4]~5 .lut_mask = 64'h5555575455555754;
+defparam \r_Rx_Byte[4]~5 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Rx_Byte[4] (
+	.clk(\i_Clock~input_o ),
+	.d(\r_Rx_Byte[4]~5_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Rx_Byte[4]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Rx_Byte[4] .is_wysiwyg = "true";
+defparam \r_Rx_Byte[4] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_Rx_Byte[5]~6 (
+// Equation(s):
+// \r_Rx_Byte[5]~6_combout  = ( \r_Rx_Data~q  & ( \Decoder0~0_combout  & ( (r_Rx_Byte[5] & ((!r_Bit_Index[0]) # ((!r_Bit_Index[2]) # (r_Bit_Index[1])))) ) ) ) # ( !\r_Rx_Data~q  & ( \Decoder0~0_combout  & ( ((r_Bit_Index[0] & (!r_Bit_Index[1] & 
+// r_Bit_Index[2]))) # (r_Rx_Byte[5]) ) ) ) # ( \r_Rx_Data~q  & ( !\Decoder0~0_combout  & ( r_Rx_Byte[5] ) ) ) # ( !\r_Rx_Data~q  & ( !\Decoder0~0_combout  & ( r_Rx_Byte[5] ) ) )
+
+	.dataa(!r_Rx_Byte[5]),
+	.datab(!r_Bit_Index[0]),
+	.datac(!r_Bit_Index[1]),
+	.datad(!r_Bit_Index[2]),
+	.datae(!\r_Rx_Data~q ),
+	.dataf(!\Decoder0~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_Rx_Byte[5]~6_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_Rx_Byte[5]~6 .extended_lut = "off";
+defparam \r_Rx_Byte[5]~6 .lut_mask = 64'h5555555555755545;
+defparam \r_Rx_Byte[5]~6 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Rx_Byte[5] (
+	.clk(\i_Clock~input_o ),
+	.d(\r_Rx_Byte[5]~6_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Rx_Byte[5]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Rx_Byte[5] .is_wysiwyg = "true";
+defparam \r_Rx_Byte[5] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_Rx_Byte[6]~7 (
+// Equation(s):
+// \r_Rx_Byte[6]~7_combout  = ( \r_Rx_Data~q  & ( \Decoder0~0_combout  & ( (r_Rx_Byte[6] & (((!r_Bit_Index[1]) # (!r_Bit_Index[2])) # (r_Bit_Index[0]))) ) ) ) # ( !\r_Rx_Data~q  & ( \Decoder0~0_combout  & ( ((!r_Bit_Index[0] & (r_Bit_Index[1] & 
+// r_Bit_Index[2]))) # (r_Rx_Byte[6]) ) ) ) # ( \r_Rx_Data~q  & ( !\Decoder0~0_combout  & ( r_Rx_Byte[6] ) ) ) # ( !\r_Rx_Data~q  & ( !\Decoder0~0_combout  & ( r_Rx_Byte[6] ) ) )
+
+	.dataa(!r_Rx_Byte[6]),
+	.datab(!r_Bit_Index[0]),
+	.datac(!r_Bit_Index[1]),
+	.datad(!r_Bit_Index[2]),
+	.datae(!\r_Rx_Data~q ),
+	.dataf(!\Decoder0~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_Rx_Byte[6]~7_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_Rx_Byte[6]~7 .extended_lut = "off";
+defparam \r_Rx_Byte[6]~7 .lut_mask = 64'h55555555555D5551;
+defparam \r_Rx_Byte[6]~7 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Rx_Byte[6] (
+	.clk(\i_Clock~input_o ),
+	.d(\r_Rx_Byte[6]~7_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Rx_Byte[6]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Rx_Byte[6] .is_wysiwyg = "true";
+defparam \r_Rx_Byte[6] .power_up = "low";
+// synopsys translate_on
+
+cyclonev_lcell_comb \r_Rx_Byte[7]~8 (
+// Equation(s):
+// \r_Rx_Byte[7]~8_combout  = ( \r_Rx_Data~q  & ( \Decoder0~0_combout  & ( (r_Rx_Byte[7] & ((!r_Bit_Index[0]) # ((!r_Bit_Index[1]) # (!r_Bit_Index[2])))) ) ) ) # ( !\r_Rx_Data~q  & ( \Decoder0~0_combout  & ( ((r_Bit_Index[0] & (r_Bit_Index[1] & 
+// r_Bit_Index[2]))) # (r_Rx_Byte[7]) ) ) ) # ( \r_Rx_Data~q  & ( !\Decoder0~0_combout  & ( r_Rx_Byte[7] ) ) ) # ( !\r_Rx_Data~q  & ( !\Decoder0~0_combout  & ( r_Rx_Byte[7] ) ) )
+
+	.dataa(!r_Rx_Byte[7]),
+	.datab(!r_Bit_Index[0]),
+	.datac(!r_Bit_Index[1]),
+	.datad(!r_Bit_Index[2]),
+	.datae(!\r_Rx_Data~q ),
+	.dataf(!\Decoder0~0_combout ),
+	.datag(gnd),
+	.cin(gnd),
+	.sharein(gnd),
+	.combout(\r_Rx_Byte[7]~8_combout ),
+	.sumout(),
+	.cout(),
+	.shareout());
+// synopsys translate_off
+defparam \r_Rx_Byte[7]~8 .extended_lut = "off";
+defparam \r_Rx_Byte[7]~8 .lut_mask = 64'h5555555555575554;
+defparam \r_Rx_Byte[7]~8 .shared_arith = "off";
+// synopsys translate_on
+
+dffeas \r_Rx_Byte[7] (
+	.clk(\i_Clock~input_o ),
+	.d(\r_Rx_Byte[7]~8_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(r_Rx_Byte[7]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \r_Rx_Byte[7] .is_wysiwyg = "true";
+defparam \r_Rx_Byte[7] .power_up = "low";
+// synopsys translate_on
+
+assign o_Rx_DV = \o_Rx_DV~output_o ;
+
+assign o_Rx_Byte[0] = \o_Rx_Byte[0]~output_o ;
+
+assign o_Rx_Byte[1] = \o_Rx_Byte[1]~output_o ;
+
+assign o_Rx_Byte[2] = \o_Rx_Byte[2]~output_o ;
+
+assign o_Rx_Byte[3] = \o_Rx_Byte[3]~output_o ;
+
+assign o_Rx_Byte[4] = \o_Rx_Byte[4]~output_o ;
+
+assign o_Rx_Byte[5] = \o_Rx_Byte[5]~output_o ;
+
+assign o_Rx_Byte[6] = \o_Rx_Byte[6]~output_o ;
+
+assign o_Rx_Byte[7] = \o_Rx_Byte[7]~output_o ;
+
+endmodule

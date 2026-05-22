@@ -1,0 +1,84 @@
+Info: Starting: Create HDL design files for synthesis
+Info: qsys-generate C:\Users\StrayPyramid\Desktop\WORKSPACE_QUARTUS\uart_verilog\FIFO_SYS.qsys --synthesis=VERILOG --output-directory=C:\Users\StrayPyramid\Desktop\WORKSPACE_QUARTUS\uart_verilog\FIFO_SYS\synthesis --family="Cyclone V" --part=5CSEMA4U23C6
+Progress: Loading uart_verilog/FIFO_SYS.qsys
+Progress: Reading input file
+Progress: Adding ARM_2_ESP32_FIFO [altera_avalon_fifo 19.1]
+Progress: Parameterizing module ARM_2_ESP32_FIFO
+Progress: Adding ESP32_2_ARM_FIFO [altera_avalon_fifo 19.1]
+Progress: Parameterizing module ESP32_2_ARM_FIFO
+Progress: Adding UART_Clock [altera_pll 19.1]
+Progress: Parameterizing module UART_Clock
+Progress: Adding clk_0 [clock_source 19.1]
+Progress: Parameterizing module clk_0
+Progress: Adding clock_bridge_0 [altera_clock_bridge 19.1]
+Progress: Parameterizing module clock_bridge_0
+Progress: Adding hps_0 [altera_hps 19.1]
+Progress: Parameterizing module hps_0
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Warning: FIFO_SYS.ARM_2_ESP32_FIFO: The Nios II HAL drivers for the Altera Avalon FIFO support only 32-bit data width.         If you connect this FIFO to a Nios II CPU, you will need to access the registers directly.
+Warning: FIFO_SYS.ESP32_2_ARM_FIFO: The Nios II HAL drivers for the Altera Avalon FIFO support only 32-bit data width.         If you connect this FIFO to a Nios II CPU, you will need to access the registers directly.
+Info: FIFO_SYS.UART_Clock: The legal reference clock frequency is 5.0 MHz..800.0 MHz
+Info: FIFO_SYS.UART_Clock: Able to implement PLL with user settings
+Info: FIFO_SYS.hps_0: HPS Main PLL counter settings: n = 0  m = 73
+Info: FIFO_SYS.hps_0: HPS peripherial PLL counter settings: n = 0  m = 39
+Warning: FIFO_SYS.hps_0: "Configuration/HPS-to-FPGA user 0 clock frequency" (desired_cfg_clk_mhz) requested 100.0 MHz, but only achieved 97.368421 MHz
+Warning: FIFO_SYS.hps_0: 1 or more output clock frequencies cannot be achieved precisely, consider revising desired output clock frequencies.
+Info: FIFO_SYS: Generating FIFO_SYS "FIFO_SYS" for QUARTUS_SYNTH
+Info: ARM_2_ESP32_FIFO: Starting RTL generation for module 'FIFO_SYS_ARM_2_ESP32_FIFO'
+Info: ARM_2_ESP32_FIFO:   Generation command is [exec C:/intelfpga_lite/19.1/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/19.1/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/19.1/quartus/sopc_builder/bin -I C:/intelfpga_lite/19.1/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/19.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_fifo -- C:/intelfpga_lite/19.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_fifo/generate_rtl.pl --name=FIFO_SYS_ARM_2_ESP32_FIFO --dir=C:/Users/STRAYP~1/AppData/Local/Temp/alt8511_7223971715686731659.dir/0002_ARM_2_ESP32_FIFO_gen/ --quartus_dir=C:/intelfpga_lite/19.1/quartus --verilog --config=C:/Users/STRAYP~1/AppData/Local/Temp/alt8511_7223971715686731659.dir/0002_ARM_2_ESP32_FIFO_gen//FIFO_SYS_ARM_2_ESP32_FIFO_component_configuration.pl  --do_build_sim=0  ]
+Info: ARM_2_ESP32_FIFO: Done RTL generation for module 'FIFO_SYS_ARM_2_ESP32_FIFO'
+Info: ARM_2_ESP32_FIFO: "FIFO_SYS" instantiated altera_avalon_fifo "ARM_2_ESP32_FIFO"
+Info: UART_Clock: "FIFO_SYS" instantiated altera_pll "UART_Clock"
+Info: hps_0: "Running  for module: hps_0"
+Info: hps_0: HPS Main PLL counter settings: n = 0  m = 73
+Info: hps_0: HPS peripherial PLL counter settings: n = 0  m = 39
+Warning: hps_0: "Configuration/HPS-to-FPGA user 0 clock frequency" (desired_cfg_clk_mhz) requested 100.0 MHz, but only achieved 97.368421 MHz
+Warning: hps_0: 1 or more output clock frequencies cannot be achieved precisely, consider revising desired output clock frequencies.
+Info: hps_0: "FIFO_SYS" instantiated altera_hps "hps_0"
+Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_001: Inserting error_adapter: error_adapter_0
+Info: mm_interconnect_0: "FIFO_SYS" instantiated altera_mm_interconnect "mm_interconnect_0"
+Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_001: Inserting error_adapter: error_adapter_0
+Info: mm_interconnect_1: "FIFO_SYS" instantiated altera_mm_interconnect "mm_interconnect_1"
+Info: rst_controller: "FIFO_SYS" instantiated altera_reset_controller "rst_controller"
+Info: fpga_interfaces: "hps_0" instantiated altera_interface_generator "fpga_interfaces"
+Info: hps_io: "hps_0" instantiated altera_hps_io "hps_io"
+Info: ARM_2_ESP32_FIFO_in_translator: "mm_interconnect_0" instantiated altera_merlin_slave_translator "ARM_2_ESP32_FIFO_in_translator"
+Info: hps_0_h2f_axi_master_agent: "mm_interconnect_0" instantiated altera_merlin_axi_master_ni "hps_0_h2f_axi_master_agent"
+Info: ARM_2_ESP32_FIFO_in_agent: "mm_interconnect_0" instantiated altera_merlin_slave_agent "ARM_2_ESP32_FIFO_in_agent"
+Info: ARM_2_ESP32_FIFO_in_agent_rsp_fifo: "mm_interconnect_0" instantiated altera_avalon_sc_fifo "ARM_2_ESP32_FIFO_in_agent_rsp_fifo"
+Info: router: "mm_interconnect_0" instantiated altera_merlin_router "router"
+Info: router_002: "mm_interconnect_0" instantiated altera_merlin_router "router_002"
+Info: hps_0_h2f_axi_master_wr_limiter: "mm_interconnect_0" instantiated altera_merlin_traffic_limiter "hps_0_h2f_axi_master_wr_limiter"
+Info: Reusing file C:/Users/StrayPyramid/Desktop/WORKSPACE_QUARTUS/uart_verilog/FIFO_SYS/synthesis/submodules/altera_avalon_sc_fifo.v
+Info: ARM_2_ESP32_FIFO_in_burst_adapter: "mm_interconnect_0" instantiated altera_merlin_burst_adapter "ARM_2_ESP32_FIFO_in_burst_adapter"
+Info: Reusing file C:/Users/StrayPyramid/Desktop/WORKSPACE_QUARTUS/uart_verilog/FIFO_SYS/synthesis/submodules/altera_merlin_address_alignment.sv
+Info: Reusing file C:/Users/StrayPyramid/Desktop/WORKSPACE_QUARTUS/uart_verilog/FIFO_SYS/synthesis/submodules/altera_avalon_st_pipeline_base.v
+Info: cmd_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "cmd_demux"
+Info: cmd_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "cmd_mux"
+Info: rsp_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "rsp_demux"
+Info: rsp_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "rsp_mux"
+Info: Reusing file C:/Users/StrayPyramid/Desktop/WORKSPACE_QUARTUS/uart_verilog/FIFO_SYS/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: ARM_2_ESP32_FIFO_in_rsp_width_adapter: "mm_interconnect_0" instantiated altera_merlin_width_adapter "ARM_2_ESP32_FIFO_in_rsp_width_adapter"
+Info: Reusing file C:/Users/StrayPyramid/Desktop/WORKSPACE_QUARTUS/uart_verilog/FIFO_SYS/synthesis/submodules/altera_merlin_address_alignment.sv
+Info: Reusing file C:/Users/StrayPyramid/Desktop/WORKSPACE_QUARTUS/uart_verilog/FIFO_SYS/synthesis/submodules/altera_merlin_burst_uncompressor.sv
+Info: avalon_st_adapter: "mm_interconnect_0" instantiated altera_avalon_st_adapter "avalon_st_adapter"
+Info: router: "mm_interconnect_1" instantiated altera_merlin_router "router"
+Info: router_002: "mm_interconnect_1" instantiated altera_merlin_router "router_002"
+Info: cmd_demux: "mm_interconnect_1" instantiated altera_merlin_demultiplexer "cmd_demux"
+Info: cmd_mux: "mm_interconnect_1" instantiated altera_merlin_multiplexer "cmd_mux"
+Info: Reusing file C:/Users/StrayPyramid/Desktop/WORKSPACE_QUARTUS/uart_verilog/FIFO_SYS/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: rsp_demux: "mm_interconnect_1" instantiated altera_merlin_demultiplexer "rsp_demux"
+Info: rsp_mux: "mm_interconnect_1" instantiated altera_merlin_multiplexer "rsp_mux"
+Info: Reusing file C:/Users/StrayPyramid/Desktop/WORKSPACE_QUARTUS/uart_verilog/FIFO_SYS/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: avalon_st_adapter: "mm_interconnect_1" instantiated altera_avalon_st_adapter "avalon_st_adapter"
+Info: border: "hps_io" instantiated altera_interface_generator "border"
+Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
+Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
+Info: FIFO_SYS: Done "FIFO_SYS" with 33 modules, 92 files
+Info: qsys-generate succeeded.
+Info: Finished: Create HDL design files for synthesis

@@ -1,0 +1,19 @@
+Info: Starting: Create HDL design files for synthesis
+Info: qsys-generate "C:\Users\xyk7029\Desktop\Mixer Serial Control\uart_verilog\UART_CLK.qsys" --synthesis=VERILOG --output-directory="C:\Users\xyk7029\Desktop\Mixer Serial Control\uart_verilog\UART_CLK\synthesis" --family="Cyclone V" --part=5CSEMA4U23C6
+Progress: Loading uart_verilog/UART_CLK.qsys
+Progress: Reading input file
+Progress: Adding clk_0 [clock_source 19.1]
+Progress: Parameterizing module clk_0
+Progress: Adding pll_0 [altera_pll 19.1]
+Progress: Parameterizing module pll_0
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Info: UART_CLK.pll_0: The legal reference clock frequency is 5.0 MHz..800.0 MHz
+Info: UART_CLK.pll_0: Able to implement PLL with user settings
+Info: UART_CLK: Generating UART_CLK "UART_CLK" for QUARTUS_SYNTH
+Info: pll_0: "UART_CLK" instantiated altera_pll "pll_0"
+Info: UART_CLK: Done "UART_CLK" with 2 modules, 3 files
+Info: qsys-generate succeeded.
+Info: Finished: Create HDL design files for synthesis

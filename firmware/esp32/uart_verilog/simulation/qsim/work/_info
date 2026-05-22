@@ -1,0 +1,52 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/StrayPyramid/Desktop/WORKSPACE_QUARTUS/uart_verilog/simulation/qsim
+vuart_rx
+Z1 !s110 1599433579
+!i10b 1
+!s100 RjZH?[DNbgSloeXYVb>OA0
+I;G@8eAa^j@H8a_I9OE>N_0
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+R0
+w1599433577
+8uart_verilog.vo
+Fuart_verilog.vo
+L0 32
+Z3 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z4 !s108 1599433579.000000
+!s107 uart_verilog.vo|
+!s90 -work|work|uart_verilog.vo|
+!i113 1
+Z5 o-work work
+Z6 tCvgOpt 0
+vuart_rx_vlg_vec_tst
+R1
+!i10b 1
+!s100 oiXj0L1W0e=H=5;iW@8CE1
+In9f0K_;Pc`IM0gdhR4TVh3
+R2
+R0
+w1599433576
+8Waveform.vwf.vt
+FWaveform.vwf.vt
+L0 30
+R3
+r1
+!s85 0
+31
+R4
+!s107 Waveform.vwf.vt|
+!s90 -work|work|Waveform.vwf.vt|
+!i113 1
+R5
+R6

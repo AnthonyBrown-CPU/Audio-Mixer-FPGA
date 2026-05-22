@@ -1,0 +1,16 @@
+<sld_project_info>
+  <project>
+    <hash md5_digest_80b="28a906b17603aab6bd97"/>
+  </project>
+  <file_info>
+    <file device="5CSEMA4U23C6" path="uart_verilog.sof" usercode="0xFFFFFFFF"/>
+  </file_info>
+  <sld_infos>
+    <sld_info hpath="FIFO_SYS:u0" name="u0">
+      <assignment_values>
+        <assignment_value text="QSYS_NAME FIFO_SYS HAS_SOPCINFO 1 GENERATION_ID 1599540969"/>
+      </assignment_values>
+      <parameters/>
+    </sld_info>
+  </sld_infos>
+</sld_project_info>

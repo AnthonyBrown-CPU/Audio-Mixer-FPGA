@@ -1,0 +1,56 @@
+
+State Machine - |de0_nano_soc_baseline|TX_STATE
+Name TX_STATE.s_TX_IDLE TX_STATE.s_TX_INIT TX_STATE.s_TX_BUSY TX_STATE.s_TX_START TX_STATE.s_TX_READ 
+TX_STATE.s_TX_IDLE 0 0 0 0 0 
+TX_STATE.s_TX_READ 1 0 0 0 1 
+TX_STATE.s_TX_START 1 0 0 1 0 
+TX_STATE.s_TX_BUSY 1 0 1 0 0 
+TX_STATE.s_TX_INIT 1 1 0 0 0 
+
+State Machine - |de0_nano_soc_baseline|RX_STATE
+Name RX_STATE.s_RX_IDLE 
+RX_STATE.s_RX_SEND 0 
+RX_STATE.s_RX_IDLE 1 
+
+State Machine - |de0_nano_soc_baseline|FIFO_SYS:u0|FIFO_SYS_mm_interconnect_1:mm_interconnect_1|altera_merlin_burst_adapter:esp32_2_arm_fifo_out_csr_burst_adapter|altera_merlin_burst_adapter_13_1:altera_merlin_burst_adapter_13_1.burst_adapter|state
+Name state.ST_IDLE state.ST_UNCOMP_WR_SUBBURST state.ST_UNCOMP_TRANS state.ST_COMP_TRANS 
+state.ST_IDLE 0 0 0 0 
+state.ST_COMP_TRANS 1 0 0 1 
+state.ST_UNCOMP_TRANS 1 0 1 0 
+state.ST_UNCOMP_WR_SUBBURST 1 1 0 0 
+
+State Machine - |de0_nano_soc_baseline|FIFO_SYS:u0|FIFO_SYS_mm_interconnect_1:mm_interconnect_1|altera_merlin_burst_adapter:arm_2_esp32_fifo_in_csr_burst_adapter|altera_merlin_burst_adapter_13_1:altera_merlin_burst_adapter_13_1.burst_adapter|state
+Name state.ST_IDLE state.ST_UNCOMP_WR_SUBBURST state.ST_UNCOMP_TRANS state.ST_COMP_TRANS 
+state.ST_IDLE 0 0 0 0 
+state.ST_COMP_TRANS 1 0 0 1 
+state.ST_UNCOMP_TRANS 1 0 1 0 
+state.ST_UNCOMP_WR_SUBBURST 1 1 0 0 
+
+State Machine - |de0_nano_soc_baseline|FIFO_SYS:u0|FIFO_SYS_mm_interconnect_0:mm_interconnect_0|altera_merlin_burst_adapter:esp32_2_arm_fifo_out_burst_adapter|altera_merlin_burst_adapter_13_1:altera_merlin_burst_adapter_13_1.burst_adapter|state
+Name state.ST_IDLE state.ST_UNCOMP_WR_SUBBURST state.ST_UNCOMP_TRANS state.ST_COMP_TRANS 
+state.ST_IDLE 0 0 0 0 
+state.ST_COMP_TRANS 1 0 0 1 
+state.ST_UNCOMP_TRANS 1 0 1 0 
+state.ST_UNCOMP_WR_SUBBURST 1 1 0 0 
+
+State Machine - |de0_nano_soc_baseline|FIFO_SYS:u0|FIFO_SYS_mm_interconnect_0:mm_interconnect_0|altera_merlin_burst_adapter:arm_2_esp32_fifo_in_burst_adapter|altera_merlin_burst_adapter_13_1:altera_merlin_burst_adapter_13_1.burst_adapter|state
+Name state.ST_IDLE state.ST_UNCOMP_WR_SUBBURST state.ST_UNCOMP_TRANS state.ST_COMP_TRANS 
+state.ST_IDLE 0 0 0 0 
+state.ST_COMP_TRANS 1 0 0 1 
+state.ST_UNCOMP_TRANS 1 0 1 0 
+state.ST_UNCOMP_WR_SUBBURST 1 1 0 0 
+
+State Machine - |de0_nano_soc_baseline|uart_rx:uart_in|r_SM_Main
+Name r_SM_Main.s_RX_STOP_BIT r_SM_Main.s_RX_DATA_BITS r_SM_Main.s_RX_START_BIT r_SM_Main.000 
+r_SM_Main.000 0 0 0 0 
+r_SM_Main.s_RX_START_BIT 0 0 1 1 
+r_SM_Main.s_RX_DATA_BITS 0 1 0 1 
+r_SM_Main.s_RX_STOP_BIT 1 0 0 1 
+
+State Machine - |de0_nano_soc_baseline|uart_tx:uart_out|r_SM_Main
+Name r_SM_Main.s_TX_STOP_BIT r_SM_Main.s_TX_DATA_BITS r_SM_Main.s_TX_START_BIT r_SM_Main.000 r_SM_Main.s_CLEANUP 
+r_SM_Main.000 0 0 0 0 0 
+r_SM_Main.s_TX_START_BIT 0 0 1 1 0 
+r_SM_Main.s_TX_DATA_BITS 0 1 0 1 0 
+r_SM_Main.s_TX_STOP_BIT 1 0 0 1 0 
+r_SM_Main.s_CLEANUP 0 0 0 1 1 

@@ -1,0 +1,8 @@
+	component UART_CLK is
+		port (
+			clk_clk          : in  std_logic := 'X'; -- clk
+			pll_0_outclk_clk : out std_logic;        -- clk
+			reset_reset_n    : in  std_logic := 'X'  -- reset_n
+		);
+	end component UART_CLK;
+

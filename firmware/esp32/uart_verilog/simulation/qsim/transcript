@@ -1,0 +1,33 @@
+# do uart_verilog.do
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 11:06:19 on Sep 07,2020
+# vlog -work work uart_verilog.vo 
+# -- Compiling module uart_rx
+# 
+# Top level modules:
+# 	uart_rx
+# End time: 11:06:19 on Sep 07,2020, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 11:06:19 on Sep 07,2020
+# vlog -work work Waveform.vwf.vt 
+# -- Compiling module uart_rx_vlg_vec_tst
+# 
+# Top level modules:
+# 	uart_rx_vlg_vec_tst
+# End time: 11:06:19 on Sep 07,2020, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -novopt -c -t 1ps -L cyclonev_ver -L altera_ver -L altera_mf_ver -L 220model_ver -L sgate_ver -L altera_lnsim_ver work.uart_rx_vlg_vec_tst 
+# Start time: 11:06:20 on Sep 07,2020
+# Loading work.uart_rx_vlg_vec_tst
+# Loading work.uart_rx
+# Loading cyclonev_ver.cyclonev_io_obuf
+# Loading cyclonev_ver.cyclonev_io_ibuf
+# Loading cyclonev_ver.cyclonev_lcell_comb
+# Loading altera_ver.dffeas
+# Loading altera_ver.PRIM_GDFF_LOW
+# after#23
+# ** Note: $finish    : Waveform.vwf.vt(49)
+#    Time: 100 us  Iteration: 0  Instance: /uart_rx_vlg_vec_tst
+# End time: 11:06:21 on Sep 07,2020, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

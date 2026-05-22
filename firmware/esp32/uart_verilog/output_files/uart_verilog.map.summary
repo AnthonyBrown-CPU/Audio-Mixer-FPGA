@@ -1,0 +1,17 @@
+Analysis & Synthesis Status : Successful - Tue Sep 08 17:02:10 2020
+Quartus Prime Version : 19.1.0 Build 670 09/22/2019 Patches 0.02std SJ Lite Edition
+Revision Name : uart_verilog
+Top-level Entity Name : de0_nano_soc_baseline
+Family : Cyclone V
+Logic utilization (in ALMs) : N/A
+Total registers : 1423
+Total pins : 173
+Total virtual pins : 0
+Total block memory bits : 10,240
+Total DSP Blocks : 0
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 1
+Total DLLs : 1
